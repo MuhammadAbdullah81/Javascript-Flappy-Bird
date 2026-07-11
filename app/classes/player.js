@@ -12,23 +12,47 @@ export class Player {
         this.assets = assets
         this.frameCounter = 0
         this.currentFrame = 0
+        this.gravityVal = 2
+        this.flyingSpeed = 3
+        this.states = {
+            isAlive: true,
+            isFlyingUp: false
+        }
         this.switchSprite("downFlap")
+    }
+
+    fly() {
+        this.states.isFlyingUp = true
+
+        if (this.position.y > 0) {
+            this.position.y -= this.flyingSpeed
+        }
+    }
+
+
+    gravity() {
+        if (
+            this.position.y < (400 - this.aspectRatio.h) &&
+            !this.states.isFlyingUp
+        ) {
+            this.position.y += this.gravityVal
+        }
     }
 
     animate() {
         this.frameCounter++
 
-        if(this.frameCounter % 3 == 0) {
+        if (this.frameCounter % 3 == 0) {
 
             this.currentFrame++
 
-            if(this.currentFrame == 1) {
+            if (this.currentFrame == 1) {
                 this.switchSprite("upFlap")
             }
-            else if(this.currentFrame == 2) {
+            else if (this.currentFrame == 2) {
                 this.switchSprite("midFlap")
             }
-            else if(this.currentFrame == 3) {
+            else if (this.currentFrame == 3) {
                 this.switchSprite("downFlap")
                 this.currentFrame = 0
             }
@@ -51,5 +75,6 @@ export class Player {
     update(ctx) {
         this.draw(ctx)
         this.animate()
+        this.gravity()
     }
 }

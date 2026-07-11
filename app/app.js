@@ -1,4 +1,5 @@
 import { background, base, obstacle, player } from "./entities.js"
+import "./movement.js"
 
 const canvas = document.getElementById("canvas")
 canvas.height = 512
@@ -14,8 +15,11 @@ function animationLoop() {
     base.update(ctx)
     player.update(ctx)
 
+    if(player.states.isFlyingUp) {
+        player.fly()
+    }
+
     requestAnimationFrame(animationLoop)
 }
-
 
 animationLoop()
