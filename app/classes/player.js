@@ -3,13 +3,15 @@ export class Player {
         {
             aspectRatio,
             position,
-            assets
+            assets,
+            scale = 1.3
         }
     ) {
         this.aspectRatio = aspectRatio
         this.position = position
         this.image = new Image()
         this.assets = assets
+        this.scale = scale
         this.frameCounter = 0
         this.currentFrame = 0
         this.gravityVal = 2
@@ -30,12 +32,15 @@ export class Player {
     }
 
 
-    gravity() {
+    gravity(gameState) {
         if (
             this.position.y < (400 - this.aspectRatio.h) &&
             !this.states.isFlyingUp
         ) {
             this.position.y += this.gravityVal
+        }
+        else if (this.position.y >= (400 - this.aspectRatio.h)) {
+            gameState.isPlaying = false
         }
     }
 
@@ -68,16 +73,16 @@ export class Player {
         ctx.drawImage(
             this.image,
             this.position.x, this.position.y,
-            this.aspectRatio.w, this.aspectRatio.h
+            this.aspectRatio.w * this.scale, this.aspectRatio.h
         )
     }
 
-    update(ctx) {
+    update(ctx, gameState) {
         this.draw(ctx)
 
-        if (this.states.isAlive) {
+        if (this.states.isAlive && gameState.isPlaying) {
             this.animate()
-            this.gravity()
+            this.gravity(gameState)
         }
     }
 }

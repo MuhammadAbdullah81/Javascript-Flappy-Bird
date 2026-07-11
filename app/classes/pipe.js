@@ -35,7 +35,7 @@ export class Pipe {
         const offSet = Math.floor((Math.random() * 45) + 40)
         const turn = Math.floor(Math.random() * 2)
 
-        if(turn == 1) {
+        if (turn == 1) {
             this.positionPipeTop.y += offSet
             this.positionPipeBottom.y += offSet
         }
@@ -50,9 +50,8 @@ export class Pipe {
         this.positionPipeTop.x -= this.speed
         this.positionPipeBottom.x -= this.speed
 
-        if (this.positionPipeTop.x < (-this.aspectRatio.w - 20) && 
-            this.positionPipeBottom.x < (-this.aspectRatio.w - 20)) 
-        {
+        if (this.positionPipeTop.x < (-this.aspectRatio.w - 20) &&
+            this.positionPipeBottom.x < (-this.aspectRatio.w - 20)) {
             this.positionPipeBottom.x = this.positionPipeTop.x = this.initialPositions.initX
             this.getRandomHeight()
         }
@@ -76,8 +75,10 @@ export class Pipe {
     }
 
 
-    update(ctx) {
+    update(ctx, gameState) {
         this.draw(ctx)
-        this.slide()
+        if (gameState.isPlaying) {
+            this.slide()
+        }
     }
 }

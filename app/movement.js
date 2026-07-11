@@ -1,8 +1,9 @@
 import { player } from "./entities.js"
+import { gameState } from "./app.js"
 
 window.addEventListener("keydown",(e)=>{
     const code = e.keyCode
-    if(code == 32) {
+    if(code == 32 && gameState.isPlaying) {
         player.states.isFlyingUp = true
     }
 })

@@ -44,8 +44,10 @@ export class Background {
         )
     }
 
-    update(ctx) {
+    update(ctx, gameState) {
         this.draw(ctx)
-        this.slide()
+        if(gameState.isPlaying) {
+            this.slide()
+        }
     }
 }

@@ -1,4 +1,4 @@
-export function collisionDetection(player, obstacle) {
+export function collisionDetection(player, obstacle, gameState) {
     if (
         ((player.position.x + player.aspectRatio.w) >= obstacle.positionPipeTop.x ||
             (player.position.x + player.aspectRatio.w) >= obstacle.positionPipeBottom.x) &&
@@ -8,6 +8,7 @@ export function collisionDetection(player, obstacle) {
             (player.position.y + player.aspectRatio.h) >= obstacle.positionPipeBottom.y)
     ) {
         player.states.isAlive = false
+        gameState.isPlaying = false
     }
 
 }
