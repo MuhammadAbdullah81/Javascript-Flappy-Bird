@@ -1,4 +1,5 @@
 import { background, base, obstacle, player } from "./entities.js"
+import { collisionDetection } from "./collisionDetection.js"
 import "./movement.js"
 
 const canvas = document.getElementById("canvas")
@@ -18,6 +19,8 @@ function animationLoop() {
     if(player.states.isFlyingUp) {
         player.fly()
     }
+
+    collisionDetection(player,obstacle)
 
     requestAnimationFrame(animationLoop)
 }

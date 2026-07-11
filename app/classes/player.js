@@ -74,7 +74,10 @@ export class Player {
 
     update(ctx) {
         this.draw(ctx)
-        this.animate()
-        this.gravity()
+
+        if (this.states.isAlive) {
+            this.animate()
+            this.gravity()
+        }
     }
 }
