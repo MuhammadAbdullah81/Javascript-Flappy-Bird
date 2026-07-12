@@ -104,10 +104,16 @@ export class Player extends Sound {
     }
 
     draw(ctx) {
+
+        const playerX = this.position.x - this.offSet.x
+        const playerY = this.position.y - this.offSet.y
+        const playerW = this.aspectRatio.w * this.scale.x
+        const playerH = this.aspectRatio.h * this.scale.y
+        
         ctx.drawImage(
             this.image,
-            this.position.x - this.offSet.x, this.position.y - this.offSet.y,
-            this.aspectRatio.w * this.scale.x, this.aspectRatio.h * this.scale.y
+            playerX, playerY,
+            playerW, playerH
         )
     }
 
