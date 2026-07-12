@@ -1,7 +1,7 @@
 import { Background } from "./classes/background.js"
 import { Pipe } from "./classes/pipe.js"
 import { Player } from "./classes/player.js"
-import { assets } from "./assets.js"
+import { assets, audioAssets } from "./assets.js"
 
 
 export const background = new Background(
@@ -69,6 +69,9 @@ export const player = new Player(
         },
         assets: {
             ...assets.bird
+        },
+        audioAssets: {
+            ...audioAssets.playerRelated
         }
     }
 )

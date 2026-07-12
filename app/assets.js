@@ -27,3 +27,17 @@ export const assets = {
         }
     }
 }
+
+export const audioAssets = {
+    playerRelated: {
+        collided: {
+            src: "./assets/audio/collided.wav"
+        },
+        flyingUp: {
+            src: "./assets/audio/flyingUp.wav"
+        },
+        fallingDown: {
+            src: "./assets/audio/fallingDown.wav"
+        }
+    }
+}

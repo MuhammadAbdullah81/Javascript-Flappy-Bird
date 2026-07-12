@@ -14,3 +14,7 @@ window.addEventListener("keyup",(e)=>{
         player.states.isFlyingUp = false
     }
 })
+
+window.addEventListener("click",(e)=> {
+    gameState.isPlaying = !gameState.isPlaying
+})

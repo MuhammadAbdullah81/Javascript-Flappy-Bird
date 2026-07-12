@@ -1,12 +1,18 @@
-export class Player {
+import { Sound } from "./audio.js"
+
+export class Player extends Sound {
     constructor(
         {
             aspectRatio,
             position,
             assets,
+            audioAssets,
             scale = 1.3
         }
     ) {
+
+        super({ audioAssets: audioAssets })
+
         this.aspectRatio = aspectRatio
         this.position = position
         this.image = new Image()
@@ -17,22 +23,38 @@ export class Player {
         this.gravityVal = 2
         this.flyingSpeed = 3
         this.states = {
-            isAlive: true,
+            isCollided: false,
             isFlyingUp: false
         }
-        this.switchSprite("downFlap")
+
+        this.handleState()
     }
 
-    fly() {
-        this.states.isFlyingUp = true
 
-        if (this.position.y > 0) {
+    handleSounds() {
+
+        if (this.states.isCollided) {
+            super.playSound("collided")
+            super.endSound = true
+        }
+        else if (this.states.isFlyingUp) {
+            super.playSound("flyingUp")
+        }
+        else if (!this.states.isFlyingUp) {
+            super.playSound("fallingDown")
+        }
+    }
+
+
+    fly() {
+        if (this.position.y > 0 && !this.states.isCollided) {
             this.position.y -= this.flyingSpeed
         }
     }
 
 
-    gravity(gameState) {
+    gravity() {
+
         if (
             this.position.y < (400 - this.aspectRatio.h) &&
             !this.states.isFlyingUp
@@ -40,7 +62,16 @@ export class Player {
             this.position.y += this.gravityVal
         }
         else if (this.position.y >= (400 - this.aspectRatio.h)) {
-            gameState.isPlaying = false
+            this.states.isCollided = true
+        }
+    }
+
+    handleState() {
+        if(this.states.isFlyingUp) {
+            this.animate()
+        } 
+        else {
+            this.switchSprite("upFlap")
         }
     }
 
@@ -78,11 +109,21 @@ export class Player {
     }
 
     update(ctx, gameState) {
+        
         this.draw(ctx)
-
-        if (this.states.isAlive && gameState.isPlaying) {
-            this.animate()
-            this.gravity(gameState)
+        
+        if (!this.states.isCollided && gameState.isPlaying) {
+            this.gravity()
+            this.handleState()
         }
+
+        if (gameState.isPlaying) {
+            this.handleSounds()
+        }
+
+        if (this.states.isCollided) {
+            gameState.isPlaying = false
+        }
+
     }
 }

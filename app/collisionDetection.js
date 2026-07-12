@@ -1,4 +1,4 @@
-export function collisionDetection(player, obstacle, gameState) {
+export function collisionDetection(player, obstacle) {
 
     const playerLeft = player.position.x
     const playerRight = player.position.x + player.aspectRatio.w
@@ -16,8 +16,7 @@ export function collisionDetection(player, obstacle, gameState) {
     const overLapBottom = playerBottom >= pipeBottom
 
     if (overlapX && (overLapTop || overLapBottom)) {
-        player.states.isAlive = false
-        gameState.isPlaying = false
+        player.states.isCollided = true
     }
 
 }
