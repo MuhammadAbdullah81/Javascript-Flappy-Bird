@@ -1,10 +1,11 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
     height: 100vh;
     width: 100vw;
     display: flex;
@@ -17,4 +18,36 @@ canvas {
     background: #000000;
     width: 18rem;
     height: 32rem;
+}
+
+#title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+h1,
+p {
+    text-align: center;
+    cursor: default;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: #ffffff;
+    -webkit-text-stroke: 1.5px #6b4226;
+    text-shadow:
+        2px 2px 0 #6b4226,
+        3px 3px 0 rgba(0, 0, 0, 0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+p {
+    color: #ffffff;
+}
+
+.hidden {
+    display: none;
 }

@@ -7,7 +7,7 @@ export class Player extends Sound {
             position,
             assets,
             audioAssets,
-            scale = 1.3
+            scale = { x: 1.5, y: 1.2 }
         }
     ) {
 
@@ -20,13 +20,16 @@ export class Player extends Sound {
         this.scale = scale
         this.frameCounter = 0
         this.currentFrame = 0
-        this.gravityVal = 2
-        this.flyingSpeed = 3
+        this.gravityVal = 3
+        this.flyingSpeed = 2
         this.states = {
             isCollided: false,
             isFlyingUp: false
         }
-
+        this.offSet = {
+            x: 9,
+            y: 3
+        }
         this.handleState()
     }
 
@@ -67,9 +70,9 @@ export class Player extends Sound {
     }
 
     handleState() {
-        if(this.states.isFlyingUp) {
+        if (this.states.isFlyingUp) {
             this.animate()
-        } 
+        }
         else {
             this.switchSprite("upFlap")
         }
@@ -103,15 +106,15 @@ export class Player extends Sound {
     draw(ctx) {
         ctx.drawImage(
             this.image,
-            this.position.x, this.position.y,
-            this.aspectRatio.w * this.scale, this.aspectRatio.h
+            this.position.x - this.offSet.x, this.position.y - this.offSet.y,
+            this.aspectRatio.w * this.scale.x, this.aspectRatio.h * this.scale.y
         )
     }
 
     update(ctx, gameState) {
-        
+
         this.draw(ctx)
-        
+
         if (!this.states.isCollided && gameState.isPlaying) {
             this.gravity()
             this.handleState()
@@ -125,5 +128,12 @@ export class Player extends Sound {
             gameState.isPlaying = false
         }
 
+    }
+
+    reset() {
+        this.position = { x: 20, y: 20 }
+        this.states.isCollided = false
+        this.states.isFlyingUp = false
+        super.endSound = false
     }
 }

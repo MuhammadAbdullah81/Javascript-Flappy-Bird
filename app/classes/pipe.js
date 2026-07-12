@@ -81,4 +81,10 @@ export class Pipe {
             this.slide()
         }
     }
+
+    reset() {
+        this.positionPipeBottom.x = this.positionPipeTop.x = this.initialPositions.initX
+        this.positionPipeTop.y = this.initialPositions.topY
+        this.positionPipeBottom.y = this.initialPositions.bottomY
+    }
 }

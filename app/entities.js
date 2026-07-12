@@ -60,7 +60,7 @@ export const obstacle = new Pipe(
 export const player = new Player(
     {
         position: {
-            x: 10,
+            x: 20,
             y: 20
         },
         aspectRatio: {

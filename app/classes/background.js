@@ -22,10 +22,10 @@ export class Background {
         this.positionPrimary.x -= this.speed
         this.positionSecondary.x -= this.speed
 
-        if(this.positionPrimary.x < -this.aspectRatio.w) {
+        if (this.positionPrimary.x < -this.aspectRatio.w) {
             this.positionPrimary.x += (this.aspectRatio.w * 2)
         }
-        else if(this.positionSecondary.x < -this.aspectRatio.w) {
+        else if (this.positionSecondary.x < -this.aspectRatio.w) {
             this.positionSecondary.x += (this.aspectRatio.w * 2)
         }
     }
@@ -46,8 +46,16 @@ export class Background {
 
     update(ctx, gameState) {
         this.draw(ctx)
-        if(gameState.isPlaying) {
+        if (gameState.isPlaying) {
             this.slide()
+        }
+    }
+
+    reset() {
+        this.positionPrimary.x = 0
+        this.positionSecondary = {
+            x: this.aspectRatio.w,
+            y: this.positionPrimary.y
         }
     }
 }
