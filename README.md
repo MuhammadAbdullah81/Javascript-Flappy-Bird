@@ -1,40 +1,33 @@
 # 🐦 JavaScript Flappy Bird
 
-A classic Flappy Bird clone built from scratch using vanilla JavaScript (ES6 Modules) and the HTML5 Canvas API. No frameworks, no build tools — just plain JS, sprite animation, gravity physics, and collision detection.
+A browser-based recreation of the classic **Flappy Bird** game, built entirely with vanilla JavaScript and the HTML5 Canvas API. The project uses an object-oriented, class-based architecture with separate modules for the background, pipes, player, sound, collision detection, and input handling — no external libraries, frameworks, or build tools involved. Just pure JavaScript, HTML, and CSS running through a Live Server for instant, hassle-free development.
 
-**🎮 Live Demo:** [https://muhammadabdullah81.github.io/Javascript-Flappy-Bird/](https://muhammadabdullah81.github.io/Javascript-Flappy-Bird/)
+🔗 **Live Demo:** [https://muhammadabdullah81.github.io/Javascript-Flappy-Bird/](https://muhammadabdullah81.github.io/Javascript-Flappy-Bird/)
 
-## 📝 Description
+---
 
-A lightweight Flappy Bird game recreated with pure JavaScript and HTML5 Canvas. Features sprite-based bird animation, scrolling parallax background, procedurally spawned pipes, gravity/flight physics, sound effects, and collision detection — all built with ES6 classes and modules, no frameworks or build tools required.
-
-## ✨ Features
-
-- 🎨 Smooth Canvas rendering with sprite-based bird flap animation
-- 🌄 Infinite scrolling background and base
-- 🚧 Randomly generated pipe obstacles with gap variation
-- ⚡ Realistic gravity and flying physics
-- 🔊 Sound effects for flying, falling, and collisions
-- 💥 Precise collision detection
-- ⌨️ Simple keyboard controls (no mouse/touch dependency)
-
-## 🎮 Controls
+## 🎮 How to Play
 
 | Key | Action |
 |-----|--------|
-| `Space` | Flap / fly up |
-| `S` | Pause / Resume |
-| `R` | Restart game |
+| `S` | Start / Pause the game |
+| `R` | Restart the game |
+| `Space` (hold) | Make the bird fly up |
+
+Avoid the pipes and keep the bird in the air for as long as possible!
+
+---
 
 ## 🛠️ Tech Stack
 
-- **HTML5** — Canvas for rendering
-- **CSS3** — Basic styling
-- **Vanilla JavaScript (ES6+)** — Classes, Modules, Canvas API
+- **HTML5** — Canvas rendering
+- **CSS3** — Styling and layout
+- **Vanilla JavaScript (ES6 Modules)** — Game logic, classes, and animation loop
+- **No frameworks, no libraries, no build tools** — the project runs directly using the **Live Server** extension (VS Code) or any static file server
 
-> ⚠️ **No frameworks or build tools are used.** This project runs directly in the browser using native ES6 modules. It is served locally using the **Live Server** VS Code extension (or any static file server) — no `npm install`, bundler, or compiler required.
+---
 
-## 📂 File Structure
+## 📁 File Structure
 
 ```
 Javascript-Flappy-Bird/
@@ -52,43 +45,53 @@ Javascript-Flappy-Bird/
 │       ├── pipetop.png
 │       └── pipebottom.png
 ├── classes/
-│   ├── audio.js            # Sound class - handles playing audio tracks
-│   ├── background.js       # Background class - scrolling bg/base logic
+│   ├── audio.js            # Sound class - handles playing game audio
+│   ├── background.js       # Background class - scrolling background & base
 │   ├── pipe.js              # Pipe class - obstacle generation & movement
-│   └── player.js           # Player class - bird physics, animation & sound
-├── app.js                  # Entry point - game loop & canvas setup
-├── assets.js                # Central registry of image/audio asset paths
-├── entities.js              # Instantiates background, base, pipe & player
-├── collisionDetection.js    # Collision logic between bird and pipes
-├── movement.js               # Keyboard event listeners (controls)
-├── utilities.js              # Title screen text & game reset logic
-├── index.html                # Main HTML file with canvas element
-├── style.css                 # Styling for canvas & title screen
-└── README.md
+│   └── player.js           # Player class - bird physics, animation & sounds
+├── app.js                  # Entry point - canvas setup & main animation loop
+├── assets.js                # Central registry of image & audio asset paths
+├── entities.js              # Instantiates game entities (background, base, obstacle, player)
+├── collisionDetection.js    # Collision detection between player & pipes
+├── movement.js               # Keyboard input handling (start, pause, restart, fly)
+├── utilities.js              # Helper functions (title screen text, game reset)
+├── index.html                # Main HTML file with the canvas element
+└── style.css                 # Styling for the game canvas and title screen
 ```
+
+---
 
 ## 🚀 Getting Started
 
-Since this project uses ES6 modules, it must be run through a local server (opening `index.html` directly via `file://` will not work due to CORS restrictions on modules).
+Since this project uses **no build tools or bundlers**, setup is quick and simple:
 
-1. Clone the repository
+1. **Clone the repository**
    ```bash
    git clone https://github.com/muhammadabdullah81/Javascript-Flappy-Bird.git
    ```
-2. Open the folder in VS Code
-3. Install the **Live Server** extension (if not already installed)
-4. Right-click `index.html` → **Open with Live Server**
-5. Press `Space` to start flapping! 🐦
+2. **Open the folder** in your code editor (e.g. VS Code).
+3. **Run it with Live Server**
+   - Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension in VS Code.
+   - Right-click `index.html` and select **"Open with Live Server"**.
+4. The game will open in your browser — hit `S` to start playing!
 
-## 🧠 How It Works
+> ⚠️ Note: Since the project uses ES6 modules (`import`/`export`), opening `index.html` directly via the `file://` protocol won't work. It must be served through Live Server or any local/static HTTP server.
 
-- **`app.js`** runs the main `requestAnimationFrame` loop, updating and drawing the background, pipes, base, and player every frame.
-- **`entities.js`** creates single instances of `Background`, `Pipe`, and `Player`, wiring them up with their respective assets and starting positions.
-- **`Player`** extends the **`Sound`** class, so the bird can flap, fall under gravity, animate through sprite frames, and trigger sound effects for flying/falling/collision.
-- **`Pipe`** randomly offsets its vertical gap each time it recycles off-screen, creating varied obstacles.
-- **`collisionDetection.js`** checks for overlap between the bird's bounding box and the pipe's top/bottom bounding boxes.
-- **`movement.js`** listens for keyboard input to control flying, pausing, and restarting the game.
+---
+
+## 🧩 Project Architecture
+
+The game follows a simple, modular class-based design:
+
+- **`Sound`** — Base class that preloads and plays audio tracks.
+- **`Background`** — Handles infinite horizontal scrolling for the sky and ground.
+- **`Pipe`** — Manages pipe pair positioning, randomized gaps, and looping movement.
+- **`Player`** *(extends `Sound`)* — Controls bird physics (gravity & flap), sprite animation, and collision-triggered sound effects.
+- **`collisionDetection()`** — Checks for overlap between the player and pipes on every frame.
+- **`app.js`** — Ties everything together in a `requestAnimationFrame` game loop.
+
+---
 
 ## 📄 License
 
-This project is open source and available for learning purposes.
+This project is open-source and available for learning and personal use.
