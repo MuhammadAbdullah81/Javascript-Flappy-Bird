@@ -120,9 +120,7 @@ export class Player extends Sound {
     update(ctx, gameState) {
 
         this.draw(ctx)
-        // this.handleState()
-
-        this.animate()
+        this.handleState()
 
         if (!this.states.isCollided && gameState.isPlaying) {
             this.gravity()
